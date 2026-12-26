@@ -34,18 +34,30 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
+   { // Creating a project ---> API TEST
+    name: 'api',
+    testDir: './tests/api', // overriding value
+    use: {
+    baseURL:'http://64.227.160.186:9000/',
+    trace: 'on', // You can see the network tab information in the Playwright report!
+    }
+  },
+
+  {
+    name: 'chromium',
+    testDir: './tests/ui', // overriding value
+    use: { ...devices['Desktop Chrome'] },
+  },
 
     {
       name: 'firefox',
+      testDir: './tests/ui', // overriding value
       use: { ...devices['Desktop Firefox'] },
     },
 
     {
       name: 'webkit',
+      testDir: './tests/ui', // overriding value
       use: { ...devices['Desktop Safari'] },
     },
 
