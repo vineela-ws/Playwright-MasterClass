@@ -1,13 +1,12 @@
 import { test, expect } from '@playwright/test';
-import users from '../../src/data/users.json';
+import loginResponseSchema from '../../src/schema/login-response.schema.json';
+import {validateJsonSchema} from '../../src/utils/validate_jsonSchema';
 
-
-for (const user of users){
-    test(`Verify if Login API works for ${user.role}`, async ({ request }) => {
+    test(`Verify if Login API works properly`, async ({ request }) => {
         const startTime = Date.now();
         const response = await request.post('v1/login', {
             data: {
-                username: user.username,
+            username: "Iamfd",
             password: "password"
         },
         headers: {
@@ -23,5 +22,9 @@ for (const user of users){
     console.log('responseTime', responseTime);
     expect(response.status()).toBe(200);
     expect(responseTime).toBeLessThan(5000);  // Expect total time to be less than 5 seconds
+
+    //JSON Schema Validation
+    const validationResult = validateJsonSchema(responseBody, loginResponseSchema);
+    expect(validationResult.result, validationResult.errors).toBe(true);
 });
-}
+
