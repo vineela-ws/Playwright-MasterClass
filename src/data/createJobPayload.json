@@ -1,0 +1,30 @@
+{
+    "mst_service_location_id": 0,
+    "mst_platform_id": 2,
+    "mst_warrenty_status_id": 1,
+    "mst_oem_id": 1,
+    "customer": {
+        "first_name": "Vineela",
+        "last_name": "Amaraneni",
+        "mobile_number": "6281470562",
+        "mobile_number_alt": "",
+        "email_id": "amaraneni@gmail.com",
+        "email_id_alt": "amaraneni@gmail.com"
+    },
+    "customer_address": {
+        "flat_number": "2-2",
+        "apartment_name": "Lakshmi Nilyam",
+        "street_name": "Indirareddy colony",
+        "landmark": "LBNagar",
+        "area": "Hyd",
+        "pincode": "500027",
+        "country": "India",
+        "state": "Andhra Pradesh"
+    },
+    "problems": [
+        {
+            "id": 1,
+            "remark": "Phone is not working"
+        }
+    ]
+}
