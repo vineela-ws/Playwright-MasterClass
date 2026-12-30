@@ -4,7 +4,7 @@
 
 import fs = require('node:fs');
 
-function getJsonData(pathOfJSONFile: string){
+function getJsonData(pathOfJSONFile: string) {
     const data = fs.readFileSync(pathOfJSONFile, 'utf-8');
     const jsonData = JSON.parse(data);
     return jsonData;

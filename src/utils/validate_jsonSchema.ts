@@ -1,6 +1,6 @@
 import Ajv from 'ajv'
 
-export function validateJsonSchema(responseBody:object,schema:object){
+export function validateJsonSchema(responseBody: object, schema: object) {
     const ajv = new Ajv();
 
     const validate = ajv.compile(schema);

@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test';
 import loginResponseSchema from '../../src/schema/login-response.schema.json';
-import {validateJsonSchema} from '../../src/utils/validate_jsonSchema';
+import { validateJsonSchema } from '../../src/utils/validate_jsonSchema';
 
-    test(`Verify if Login API works properly`, async ({ request }) => {
-        const startTime = Date.now();
-        const response = await request.post('v1/login', {
-            data: {
+test(`Verify if Login API works properly`, async ({ request }) => {
+    const startTime = Date.now();
+    const response = await request.post('v1/login', {
+        data: {
             username: "Iamfd",
             password: "password"
         },

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import https = require('https');
 
-test('Verify if get post API works correctly', async({ request }) => {
+test('Verify if get post API works correctly', async ({ request }) => {
     const startTime = Date.now();  //Time in milliseconds
     const response = await request.get('https://jsonplaceholder.typicode.com/posts/1');
     // I just want to see the response body
@@ -10,7 +10,7 @@ test('Verify if get post API works correctly', async({ request }) => {
     expect(responseBody.userId).toBe(1);
     expect(response.status()).toBe(200);
     const endTime = Date.now();
-    const totalTime = endTime -startTime;
+    const totalTime = endTime - startTime;
     expect(totalTime).toBeLessThan(5);  // Expect total time to be less than 5 seconds
 });
 
