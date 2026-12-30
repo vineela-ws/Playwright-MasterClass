@@ -18,7 +18,7 @@ test('verify if the dashboard count api working properly for the FD user', async
     const responseBody = await loginResponse.json();
     const token = responseBody.data.token;
 
-    //Step2: to make the userDetails API call using th etoken
+    //Step2: to make the dashboard count API call using the token
     const startTime = Date.now();
     const dashboardCountResponse = await request.get('v1/dashboard/count', {
         headers: {
