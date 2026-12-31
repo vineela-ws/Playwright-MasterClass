@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import userDetailsSchema from '../../src/schema/userDetails-response.schema.json';
 import { validateJsonSchema } from '../../src/utils/validate_jsonSchema';
+import { attachTestInfo } from '../../src/utils/testInfo_util';
+
 
 test(`Verify if userDetails API working for FD`, async ({ request }) => {
     //Step1: To make the login API call and get the token
@@ -44,4 +46,18 @@ test(`Verify if userDetails API working for FD`, async ({ request }) => {
     //JSON Schema Validation
     const result = await validateJsonSchema(userDetailsFDResponseData, userDetailsSchema);
     expect(result.result, result.errors).toBe(true);
+
+    const apiInfoData = {
+        requestUrl: await userDetailsFDResponse.url(),
+        httpVerb: 'GET',
+
+        headers: {
+            'Authorization': token
+        },
+
+        responseTime: responseTime,
+        responseBody: JSON.stringify(userDetailsFDResponseData, null, 2)
+    };
+
+    await attachTestInfo('UserDetail API Information', apiInfoData);
 });
